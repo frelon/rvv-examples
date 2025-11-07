@@ -16,6 +16,9 @@ all: default
 clean:
 	$(foreach prog,$(TARGETS),rm $(prog);)
 
+tests: $(TARGETS)
+	$(foreach prog,$(TARGETS),./$(prog);)
+
 qemu: $(TARGETS)
 	$(foreach prog,$(TARGETS),QEMU_LD_PREFIX=/usr/riscv64-suse-linux/sys-root qemu-riscv64 $(prog);)
 	
