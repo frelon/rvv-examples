@@ -1,8 +1,24 @@
 #include <riscv_vector.h>
 #include <stdio.h>
+#include <string.h>
+
+char *strcpy_rvv(char *destination, const char *source);
 
 int main() {
-	printf("Testing strcpy_rvv: \n");
+	printf("Testing strcpy_rvv:\n");
+
+	char str1[] = "Hello, world!";
+	char str2[20];
+
+	strcpy_rvv(str2, str1);
+
+	for(int i = 0; i < strlen(str1); i++) {
+		if(str1[i] != str2[i]) {
+		    printf("Test failed, %c != %c\n", str1[i], str2[i]);
+		}
+	}
+
+	printf("Test success.\n");
 }
 
 char *strcpy_rvv(char *destination, const char *source) {
