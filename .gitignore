@@ -2,3 +2,4 @@ memcpy
 matmul
 saxpy
 strcpy
+vlenb
